@@ -8,11 +8,11 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle for
 
 The API key never reaches the browser: the Host half resolves the `HKUST_GENAI_API_KEY` credential and calls `https://hkust.azure-api.net/hkust-genai/v1/balance` itself.
 
-## Screenshots
+## Screenshot
 
-| Settings → HKUST 额度 | Usage dashboard |
-|---|---|
-| ![Settings](docs/settings.png) | ![Usage](docs/usage.png) |
+![HKUST credit panel](docs/schematic.png)
+
+*Schematic: the settings section and the split usage dashboard (placeholder data).*
 
 ## Install
 
