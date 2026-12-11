@@ -1,0 +1,5 @@
+# HKUST GenAI credit: a Host route that reads the gateway balance server-side,
+# plus a client section in Settings showing it beside the account balance.
+- insert:
+    - id: hkust-credit
+      name: '@local/dsh-hkust-credit'
