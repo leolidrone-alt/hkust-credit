@@ -1,15 +1,32 @@
-# HKUST credit
+# HKUST 额度 · HKUST Credit
 
-Shows the credit balance of the HKUST GenAI gateway (`https://hkust.azure-api.net/hkust-genai/v1/balance`) inside Settings, next to the account balance, with **View usage** and **Top up** links to `https://pmt2.ust.hk/openai/`.
+A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle for HKUST students/staff who use the HKUST GenAI gateway. It adds a **Settings → HKUST 额度** section that shows:
 
-The Host half reads the `HKUST_GENAI_API_KEY` credential from the DSH credential store and calls the balance endpoint server-side, so the key never reaches the browser. The client half renders a Settings section that polls the balance through the same-origin route `/plugins/hkust-credit/balance` every 60 seconds and on demand.
+- the current gateway **credit balance**, read server-side with your `HKUST_GENAI_API_KEY`;
+- a per-model **usage dashboard**: request count, input / output / cache tokens, and an estimated cost — split into **HKUST gateway (HKD)** and **DeepSeek account (CNY)**, never summed together;
+- **View usage** and **Top up** links to `https://pmt2.ust.hk/openai/`.
 
-## Configuration
+The API key never reaches the browser: the Host half resolves the `HKUST_GENAI_API_KEY` credential and calls `https://hkust.azure-api.net/hkust-genai/v1/balance` itself.
 
-Both halves use fixed constants:
+## Install
 
-- balance endpoint: `https://hkust.azure-api.net/hkust-genai/v1/balance`
-- credential ref: `HKUST_GENAI_API_KEY`
-- portal (usage and top-up): `https://pmt2.ust.hk/openai/`
+1. Install this bundle into a DSH profile (Plugins → Add plugin pointing at this directory, or `plugin_manager install_bundle` with the local path).
+2. Store your HKUST key in the DSH credential store under the name `HKUST_GENAI_API_KEY` (Models page, or `$DSH_HOME/.credentials.yaml`).
+3. Open **Settings → HKUST 额度**.
 
-Edit `index.js` and `client.js` to change them, then reinstall the bundle.
+Requires the `HKUST_GENAI_API_KEY` credential; nothing else is configurable.
+
+## How it works
+
+- `index.js` (Host) registers `GET /plugins/hkust-credit/balance` and `/plugins/hkust-credit/usage`. It resolves the credential, fetches the gateway balance, and aggregates per-model token usage from this Harness's session logs.
+- `client.js` (Client) renders the Settings section, polls the balance, and shows the usage tables.
+
+## 中文
+
+给 HKUST GenAI 网关做的 DSH 插件：在「设置 → HKUST 额度」里显示网关余额，并提供按模型拆分的用量看板（请求数 / 输入 / 输出 / 缓存 / 估算费用，港币与人民币分开、不合并），以及查看用量、充值入口。
+
+API key 全程在服务端使用，不会进入浏览器。
+
+## License
+
+MIT
